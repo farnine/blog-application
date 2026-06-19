@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static "css/st.css" %}">
+    <title>{% block title%}{% endblock %} </title>
+</head>
+<body>
+    <div class="auth-actions">
+        <a href="{% url 'home' %}" class="btn">Home</a>
+        {% if user.is_authenticated %}
+            <form method="POST" action="{% url 'logout' %}" class="auth-form">
+                {% csrf_token %}
+                <button type="submit" class="btn">Logout</button>
+            </form>
+            <a href="{% url 'post' %}" class="btn">create post</a>
+        {% else %}
+            <a href="{% url 'login' %}" class="btn">Login</a>
+            <a href="{% url 'register' %}" class="btn">Register</a>
+        {% endif %}
+    </div>
+
+    <main class="page-content">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

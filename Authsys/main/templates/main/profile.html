@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}profile{% endblock %}
+
+{% block content %}
+<div class="profile-page">
+	<div class="profile-card">
+		<div class="profile-avatar">
+			{% if profile.profile_pic %}
+				<img src="{{ profile.profile_pic.url }}" alt="{{ profile.user.username }}">
+			{% else %}
+				<div class="avatar-initials">{{ profile.user.username|slice:":1"|upper }}</div>
+			{% endif %}
+		</div>
+
+		<div class="profile-details">
+			{% if profile.user.get_full_name %}
+				<h2 class="name">{{ profile.user.get_full_name }}</h2>
+			{% else %}
+				<h2 class="name">{{ profile.user.username }}</h2>
+			{% endif %}
+
+			<p class="username">@{{ profile.user.username }}</p>
+			<p class="email">{{ profile.user.email }}</p>
+
+			{% if profile.bio %}
+				<p class="bio">{{ profile.bio }}</p>
+			{% else %}
+				<p class="bio muted">No bio yet — say something about yourself.</p>
+			{% endif %}
+
+			<div class="actions">
+				<a class="btn primary" href="#">Edit profile</a>
+				<form method="POST" action="{% url "logout" %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn primary"> logout</button>
+                </form>
+			</div>
+		</div>
+	</div>
+</div>
+
+{% endblock %}

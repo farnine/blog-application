@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}edit{% endblock %}
+
+
+{% block content %}
+<div class="form-container">
+    <form method="POST" class="post-form">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="form-errors">
+                <ul>
+                {% for err in form.non_field_errors %}
+                    <li>{{ err }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <div class="form-card">
+            <h2>Create Post</h2>
+
+            <div class="field">
+                <label for="id_title">Title</label>
+                {{ form.title }}
+                {% if form.title.errors %}
+                    <div class="field-error">{{ form.title.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="field">
+                <label for="id_content">Content</label>
+                {{ form.content }}
+                <div class="char-count" id="charCount">0</div>
+                {% if form.content.errors %}
+                    <div class="field-error">{{ form.content.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="row">
+                <div class="field small">
+                    <label for="id_status">Status</label>
+                    {{ form.status }}
+                    {% if form.status.errors %}
+                        <div class="field-error">{{ form.status.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="field small">
+                    <label for="id_catagories">Categories</label>
+                    {{ form.catagories }}
+                    {% if form.catagories.errors %}
+                        <div class="field-error">{{ form.catagories.errors }}</div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="btn primary">Publish</button>
+                <a href="{% url "home" %}" class="btn">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>
+
+
+{% endblock %}
