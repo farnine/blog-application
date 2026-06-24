@@ -87,3 +87,22 @@ class PostForm(forms.ModelForm):
         widgets = {
             'catagories': forms.CheckboxSelectMultiple(attrs={'class': 'checkbox-list'})
         }
+
+
+class CommentForm(forms.ModelForm):
+    class Meta:
+        model=Comment
+        fields=["text"]
+
+        widgets={
+            "text":forms.TextInput(attrs={
+                "placeholder":" Write comment....",
+                # "class":"btn secondary"
+            })
+        }
+        labels={
+            "text":"Comment"
+        }
+
+
+# comment is not working we need to fix them they are happening to submit all comments at a time we need to fix the things 

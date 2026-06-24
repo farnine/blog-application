@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect,get_object_or_404
 from django.http import HttpResponse
-from .forms import RegisterForm,Loginform,PostForm
+from .forms import RegisterForm,Loginform,PostForm,CommentForm
 from django.contrib.auth.models import User 
 from django.contrib.auth import authenticate,login,logout
 from django.contrib import messages
@@ -12,7 +12,16 @@ from .models import Profile,Post
 # Create your views here.
 def home(request):
     post=Post.objects.all()
-    context={"post":post}
+    if request.method=="POST":
+        form=CommentForm(request.POST)
+        if form.is_valid():
+            us=form.save(commit=False)
+            us.user=request.user
+            us.save()
+    else:
+        form=CommentForm()
+
+    context={"post":post,"form":form}
     return render(request, "main/index.html",context)
 
 def register(request):

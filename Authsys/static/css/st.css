@@ -87,6 +87,13 @@ p{
 .btn.primary{
     background:#4f46e5;
     color:#fff;
+
+}
+
+.btn.secondary{
+    background: rgb(29, 128, 241);
+    color:white;
+    border-radius: 6px;
 }
 
 @media (max-width:640px){
